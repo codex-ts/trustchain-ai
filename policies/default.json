@@ -1,0 +1,17 @@
+{
+  "id": "procurement-default",
+  "version": 1,
+  "description": "Default procurement policy pack. Hard rules here are deterministic guardrails: the model can never override them.",
+  "autoApproveLimit": 2500000,
+  "quoteRequiredAbove": 50000,
+  "priceDeviationEscalate": 0.25,
+  "newVendorDays": 30,
+  "newVendorEscalateAbove": 200000,
+  "bankChangeDays": 30,
+  "budgetBlockAbove": 1.0,
+  "thresholds": {
+    "approveBelowRisk": 0.2,
+    "rejectAboveRisk": 0.6,
+    "minConfidence": 0.6
+  }
+}

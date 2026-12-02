@@ -1,0 +1,29 @@
+{
+  "name": "trustchain-ai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TrustChain AI: a self-auditing decision engine for purchase approvals (SNH'26 SNH-AI-05).",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "demo": "tsx src/cli.ts demo",
+    "serve": "tsx src/cli.ts serve",
+    "eval": "tsx src/cli.ts eval",
+    "verify": "tsx src/cli.ts verify",
+    "train": "tsx src/cli.ts train",
+    "reset": "tsx src/cli.ts reset",
+    "cli": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "check": "tsc --noEmit && vitest run"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
