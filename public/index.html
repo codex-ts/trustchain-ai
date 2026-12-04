@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustChain AI</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1b1d1f; --muted: #6a6f73; --line: #e3e1da;
+    --ok: #1f7a4d; --bad: #b3261e; --warn: #9a6700; --accent: #24408e;
+    --ok-bg: #e6f3ec; --bad-bg: #fbe9e7; --warn-bg: #fbf1d9;
+    font-family: "Segoe UI", system-ui, sans-serif; color: var(--ink);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); font-size: 14px; line-height: 1.45; }
+  header { display: flex; align-items: center; gap: 14px; padding: 14px 24px; border-bottom: 1px solid var(--line); background: var(--panel); flex-wrap: wrap; }
+  header h1 { font-size: 17px; margin: 0; letter-spacing: .2px; }
+  .pill { font-size: 12px; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); }
+  .pill.ok { color: var(--ok); background: var(--ok-bg); border-color: transparent; }
+  .pill.bad { color: var(--bad); background: var(--bad-bg); border-color: transparent; }
+  main { display: grid; grid-template-columns: 270px 1fr; gap: 20px; padding: 20px 24px; max-width: 1280px; margin: 0 auto; }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+  h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+  .scn { display: block; width: 100%; text-align: left; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; cursor: pointer; font: inherit; color: inherit; }
+  .scn:hover, .scn:focus-visible { border-color: var(--accent); outline: none; }
+  .scn.on { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+  .scn b { display: block; font-size: 13px; }
+  .scn span { color: var(--muted); font-size: 12px; }
+  .verdict { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .tag { font-weight: 700; font-size: 20px; padding: 6px 16px; border-radius: 8px; }
+  .tag.APPROVE { color: var(--ok); background: var(--ok-bg); }
+  .tag.REJECT { color: var(--bad); background: var(--bad-bg); }
+  .tag.ESCALATE { color: var(--warn); background: var(--warn-bg); }
+  .stat { font-variant-numeric: tabular-nums; }
+  .stat b { font-size: 18px; display: block; }
+  .stat span { font-size: 12px; color: var(--muted); }
+  .bars { display: grid; gap: 6px; margin-top: 12px; }
+  .bar { display: grid; grid-template-columns: 150px 1fr 56px; align-items: center; gap: 10px; font-size: 12px; }
+  .bar i { display: block; height: 8px; border-radius: 4px; background: var(--accent); }
+  .bar.neg i { background: var(--bad); }
+  .track { background: #edebe4; border-radius: 4px; }
+  .rationale p { margin: 6px 0; }
+  .cite { font-size: 11px; color: var(--accent); background: #e9edf8; border: 0; border-radius: 4px; padding: 1px 5px; margin-left: 4px; cursor: pointer; font-family: ui-monospace, Consolas, monospace; }
+  .cite:hover { background: #d6def2; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  td, th { text-align: left; padding: 5px 8px 5px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .pass { color: var(--ok); font-weight: 600; } .fail { color: var(--bad); font-weight: 600; }
+  svg text { font-family: inherit; }
+  .node { cursor: pointer; }
+  .node.hl rect { stroke-width: 3; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  button.act { font: inherit; border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 7px 12px; cursor: pointer; }
+  button.act:hover, button.act:focus-visible { border-color: var(--accent); outline: none; }
+  button.act.good { border-color: var(--ok); color: var(--ok); } button.act.badbtn { border-color: var(--bad); color: var(--bad); }
+  .empty { color: var(--muted); padding: 40px 0; text-align: center; }
+  .note { font-size: 12px; color: var(--muted); }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>TrustChain AI</h1>
+  <span class="pill">synthetic data</span>
+  <span class="pill" id="llm">language model: …</span>
+  <span class="pill" id="ledger">ledger: …</span>
+  <span class="pill" id="learned">outcomes learned: …</span>
+</header>
+<main>
+  <aside>
+    <h2>Purchase requests</h2>
+    <div id="scenarios"></div>
+    <p class="note">Each request is decided from live ERP-style evidence. Nothing is approved by a language model: it only reads notes and writes the explanation, and the self-audit can overrule it.</p>
+  </aside>
+  <section id="out"><div class="empty">Pick a request on the left.</div></section>
+</main>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = tag.startsWith("svg:") ? document.createElementNS("http://www.w3.org/2000/svg", tag.slice(4)) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.setAttribute("class", v); else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v); }
+  for (const kid of kids.flat()) if (kid != null) n.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return n;
+};
+const pct = (x) => (x * 100).toFixed(0) + "%";
+const inr = (x) => "₹" + Math.round(x).toLocaleString("en-IN");
+const api = async (path, body) => {
+  const r = await fetch(path, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : undefined);
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+};
+let current = null;
+
+async function status() {
+  const s = await api("/api/status");
+  $("#llm").textContent = s.llm ? `language model: ${s.llm.model} (${s.llm.provider})` : "language model: off (rules only)";
+  const l = $("#ledger"); l.textContent = s.ledger.ok ? `ledger verified (${s.ledger.entries} entries)` : `LEDGER BROKEN at #${s.ledger.brokenAt}`;
+  l.className = "pill " + (s.ledger.ok ? "ok" : "bad");
+  $("#learned").textContent = `outcomes learned: ${s.outcomesSeen}`;
+}
+
+async function init() {
+  const list = await api("/api/scenarios");
+  const box = $("#scenarios");
+  for (const s of [...list, { id: "follow-up", title: "Follow-up order", shows: "Similar order after an outcome was recorded", total: 0 }]) {
+    box.append(el("button", { class: "scn", "data-id": s.id, onclick: () => run(s.id) }, el("b", {}, `${s.id === "follow-up" ? "+" : s.id} · ${s.title}`), el("span", {}, s.shows)));
+  }
+  await status();
+}
+
+async function run(id) {
+  document.querySelectorAll(".scn").forEach((b) => b.classList.toggle("on", b.dataset.id === id));
+  $("#out").replaceChildren(el("div", { class: "empty" }, "Deciding…"));
+  try { current = await api("/api/decide", { scenario: id }); render(current); await status(); }
+  catch (e) { $("#out").replaceChildren(el("div", { class: "card fail" }, String(e.message))); }
+}
+
+function bar(label, value, max, neg) {
+  return el("div", { class: "bar" + (neg ? " neg" : "") }, el("span", {}, label), el("div", { class: "track" }, el("i", { style: `width:${Math.min(100, (Math.abs(value) / max) * 100)}%` })), el("span", { class: "stat" }, value.toFixed(2)));
+}
+
+function graph(d) {
+  const W = 760, rowH = 46, pad = 14;
+  const groups = { supports: [], opposes: [], neutral: [] };
+  d.evidence.forEach((e) => groups[e.stance].push(e));
+  const rows = Math.max(groups.supports.length, groups.opposes.length, 1);
+  const H = Math.max(180, rows * rowH + pad * 2 + (groups.neutral.length ? 40 : 0));
+  const svg = el("svg:svg", { viewBox: `0 0 ${W} ${H}`, width: "100%", role: "img", "aria-label": "Evidence graph" });
+  const pos = {};
+  const place = (items, x) => items.forEach((e, i) => { pos[e.id] = { x, y: pad + i * rowH + 20 }; });
+  place(groups.supports, 20); place(groups.opposes, W - 240);
+  const cx = W / 2, cy = H / 2 - (groups.neutral.length ? 14 : 0);
+  const colour = { supports: "#1f7a4d", opposes: "#b3261e", neutral: "#6a6f73" };
+  const conflictIds = new Set(d.conflicts.flatMap((c) => [...c.supporting, ...c.opposing]));
+  const edges = el("svg:g"), nodes = el("svg:g");
+  const all = [...groups.supports, ...groups.opposes];
+  for (const e of all) {
+    const p = pos[e.id]; const left = e.stance === "supports";
+    edges.append(el("svg:line", { x1: left ? p.x + 220 : p.x, y1: p.y, x2: cx + (left ? -34 : 34), y2: cy, stroke: colour[e.stance], "stroke-width": 1 + e.strength * 4, opacity: 0.55, "stroke-dasharray": conflictIds.has(e.id) ? "5 4" : "" }));
+  }
+  for (const e of all) {
+    const p = pos[e.id];
+    const g = el("svg:g", { class: "node", "data-ev": e.id, onclick: () => highlight(e.id) });
+    g.append(el("svg:title", {}, `${e.id}\n${e.claim}\nstrength ${e.strength} · source ${e.provenance.source}`));
+    g.append(el("svg:rect", { x: p.x, y: p.y - 18, width: 220, height: 36, rx: 6, fill: "#fff", stroke: colour[e.stance], "stroke-width": 1.5 }));
+    const t = e.claim.length > 34 ? e.claim.slice(0, 33) + "…" : e.claim;
+    g.append(el("svg:text", { x: p.x + 8, y: p.y - 3, "font-size": 11, fill: "#1b1d1f" }, t));
+    g.append(el("svg:text", { x: p.x + 8, y: p.y + 11, "font-size": 10, fill: "#6a6f73" }, `${e.subject} · ${e.strength.toFixed(2)}`));
+    nodes.append(g);
+  }
+  const vc = { APPROVE: "#1f7a4d", REJECT: "#b3261e", ESCALATE: "#9a6700" }[d.verdict];
+  nodes.append(el("svg:circle", { cx, cy, r: 34, fill: "#fff", stroke: vc, "stroke-width": 3 }));
+  nodes.append(el("svg:text", { x: cx, y: cy - 2, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: vc }, d.verdict));
+  nodes.append(el("svg:text", { x: cx, y: cy + 13, "text-anchor": "middle", "font-size": 10, fill: "#6a6f73" }, `risk ${pct(d.model.riskCalibrated)}`));
+  if (groups.neutral.length) nodes.append(el("svg:text", { x: 20, y: H - 12, "font-size": 11, fill: "#6a6f73" }, `${groups.neutral.length} neutral evidence item(s) not drawn: ${groups.neutral.map((e) => e.id).join(", ")}`));
+  svg.append(edges, nodes);
+  return svg;
+}
+
+function highlight(id) {
+  document.querySelectorAll(".node").forEach((n) => n.classList.toggle("hl", n.dataset.ev === id));
+}
+
+function render(d) {
+  const out = $("#out"); out.replaceChildren();
+  const c = d.confidence;
+  out.append(el("div", { class: "card" },
+    el("div", { class: "verdict" },
+      el("span", { class: "tag " + d.verdict }, d.verdict),
+      el("div", { class: "stat" }, el("b", {}, pct(c.value)), el("span", {}, "confidence")),
+      el("div", { class: "stat" }, el("b", {}, pct(d.model.riskCalibrated)), el("span", {}, "bad-outcome risk")),
+      el("div", { class: "stat" }, el("b", {}, inr(d.request.items.reduce((a, i) => a + i.qty * i.unitPrice, 0))), el("span", {}, d.request.id)),
+      el("div", { class: "stat" }, el("b", {}, (d.timingsMs.total ?? 0).toFixed(1) + " ms"), el("span", {}, "end to end")),
+      el("span", { class: "pill " + (d.audit.passed ? "ok" : "bad") }, d.audit.passed ? "self-audit passed" : "self-audit failed")),
+    el("p", { class: "note" }, d.verdictReason)));
+
+  out.append(el("div", { class: "card rationale" }, el("h2", {}, "Why (every line cites its evidence)"),
+    d.rationale.map((l) => el("p", {}, l.text, l.cites.map((id) => el("button", { class: "cite", onclick: () => highlight(id) }, id))))));
+
+  out.append(el("div", { class: "card" }, el("h2", {}, "Evidence graph: green supports approval, red opposes, dashed = in conflict"), graph(d),
+    d.conflicts.map((k) => el("p", { class: "note" }, "⚠ " + k.summary))));
+
+  out.append(el("div", { class: "card" }, el("h2", {}, "Confidence breakdown"),
+    el("div", { class: "bars" },
+      bar("margin from threshold", c.margin, 1), bar("calibration uncertainty", -c.calibrationUncertainty, 0.25, true), bar("missing information", -c.missingPenalty, 0.45, true),
+      bar("conflict penalty", -c.conflictPenalty, 0.4, true), bar("source reliability", c.sourceReliability, 1)),
+    d.missing.map((m) => el("p", { class: "note" }, `Missing: ${m.field}. ${m.why}`))));
+
+  out.append(el("div", { class: "card" }, el("h2", {}, "Why the model said what it said (pushes risk up or down)"),
+    el("div", { class: "bars" }, Object.entries(d.model.contributions).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 6).map(([k, v]) => bar(k, v, 2, v < 0)))));
+
+  out.append(el("div", { class: "card" }, el("h2", {}, "Policies and self-audit"),
+    el("table", {}, d.policies.map((p) => el("tr", {}, el("td", {}, p.policyId), el("td", { class: p.passed ? "pass" : "fail" }, p.passed ? "pass" : "FAIL"), el("td", {}, p.title + " — " + p.detail))),
+      d.audit.checks.map((k) => el("tr", {}, el("td", {}, k.id), el("td", { class: k.passed ? "pass" : "fail" }, k.passed ? "pass" : "FAIL"), el("td", {}, k.detail))))));
+
+  const fb = el("div", { class: "card", id: "fb" }, el("h2", {}, "Record what actually happened (the engine learns)"),
+    el("div", { class: "buttons" }, ["good", "late", "defective", "overpriced", "fraud"].map((k) => el("button", { class: "act " + (k === "good" ? "good" : "badbtn"), onclick: () => outcome(d.decisionId, k) }, k))));
+  out.append(fb);
+}
+
+async function outcome(id, kind) {
+  const fb = $("#fb");
+  try {
+    const r = await api("/api/outcome", { decisionId: id, kind });
+    const a = r.attribution, ch = r.change;
+    fb.replaceChildren(el("h2", {}, "Outcome recorded"),
+      el("p", {}, el("b", {}, a.errorClass), " — ", a.explanation),
+      a.blamedEvidence.length ? el("p", { class: "note" }, "Blamed evidence: " + a.blamedEvidence.map((b) => `${b.evidenceId} (${b.weight})`).join(", ")) : null,
+      el("p", {}, `Vendor bad-rate estimate ${pct(ch.vendor.badRateBefore)} → ${pct(ch.vendor.badRateAfter)}. Model v${ch.modelVersion.before} → v${ch.modelVersion.after}.`),
+      ch.sources.length ? el("table", {}, ch.sources.map((s) => el("tr", {}, el("td", {}, s.key), el("td", {}, `${pct(s.before)} → ${pct(s.after)}`)))) : null,
+      el("p", { class: "note" }, "Now run the follow-up order to see the change in the next decision."));
+    await status();
+  } catch (e) { fb.append(el("p", { class: "fail" }, String(e.message))); }
+}
+init();
+</script>
+</body>
+</html>
