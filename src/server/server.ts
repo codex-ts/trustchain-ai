@@ -35,6 +35,14 @@ export async function serve(port: number, opts: OpenOptions = {}) {
     const url = new URL(req.url ?? "/", "http://localhost");
     const path = url.pathname;
     try {
+      // Local-only guard: blocks DNS rebinding (wrong Host) and cross-site
+      // requests from other pages in the user's browser (foreign Origin, or a
+      // POST that is not JSON, which a plain cross-site form cannot send).
+      const own = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
+      if (!own.has(req.headers.host ?? "")) return send(res, 403, { error: "bad host" });
+      const origin = req.headers.origin;
+      if (origin && !own.has(origin.replace(/^https?:\/\//, ""))) return send(res, 403, { error: "bad origin" });
+      if (req.method === "POST" && !(req.headers["content-type"] ?? "").startsWith("application/json")) return send(res, 415, { error: "JSON only" });
       if (req.method === "GET" && path === "/api/status") {
         const v = tc.verify();
         const m = tc.state.model;
