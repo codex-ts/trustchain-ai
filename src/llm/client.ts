@@ -36,6 +36,8 @@ export async function resolveLlm(env: Record<string, string | undefined> = proce
 
 export function openAiCompatible(baseUrl: string, model: string, apiKey: string | undefined): LlmClient {
   const provider = baseUrl.includes("11434") ? "ollama" : new URL(baseUrl).hostname;
+  // OpenCode Go rejects requests without a session id (400 MissingSessionID).
+  const sessionHeader: Record<string, string> = provider.endsWith("opencode.ai") ? { "x-opencode-session": crypto.randomUUID() } : {};
   return {
     provider,
     model,
@@ -45,7 +47,7 @@ export function openAiCompatible(baseUrl: string, model: string, apiKey: string 
       try {
         const res = await fetch(`${baseUrl.replace(/\/$/, "")}/chat/completions`, {
           method: "POST",
-          headers: { "content-type": "application/json", ...(apiKey ? { authorization: `Bearer ${apiKey}` } : {}) },
+          headers: { "content-type": "application/json", ...sessionHeader, ...(apiKey ? { authorization: `Bearer ${apiKey}` } : {}) },
           body: JSON.stringify({
             model,
             temperature: 0,

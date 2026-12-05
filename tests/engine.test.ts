@@ -70,7 +70,8 @@ describe("self-audit and audit trail (output 4)", () => {
     const entries = tc.ledger();
     const i = entries.findIndex((e) => e.type === "decision");
     const copy = JSON.parse(JSON.stringify(entries)) as typeof entries;
-    (copy[i]!.payload as Decision).verdict = "APPROVE";
+    const p = copy[i]!.payload as Decision;
+    p.verdict = p.verdict === "APPROVE" ? "REJECT" : "APPROVE"; // always a real change
     expect(verifyEntries(entries).ok).toBe(true);
     expect(verifyEntries(copy).ok).toBe(false);
   });
