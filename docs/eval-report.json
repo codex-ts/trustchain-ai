@@ -1,0 +1,511 @@
+{
+  "generatedAt": "2026-12-05T15:47:10.273Z",
+  "data": "synthetic ERP world (src/data/generate.ts); hidden ground-truth outcome process; not real company data",
+  "seeds": [
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "testPeriod": {
+    "from": "2026-10-01",
+    "to": "2026-11-28"
+  },
+  "trainN": {
+    "mean": 1396.4,
+    "sd": 15.208550226763892
+  },
+  "testN": {
+    "mean": 303.6,
+    "sd": 15.20855022676389
+  },
+  "trainMs": {
+    "mean": 26.78,
+    "sd": 2.3360222601679124
+  },
+  "baseBadRate": {
+    "mean": 0.24435808285924798,
+    "sd": 0.019961257018243733
+  },
+  "systems": {
+    "rules": {
+      "badApprovalRate": {
+        "mean": 0.21548878254056675,
+        "sd": 0.017112041691117953
+      },
+      "badCaught": {
+        "mean": 0.4678754618995306,
+        "sd": 0.03462691674950914
+      },
+      "goodApproved": {
+        "mean": 0.759208732772884,
+        "sd": 0.024890348885909727
+      },
+      "escalationRate": {
+        "mean": 0.1989564991408564,
+        "sd": 0.021063861004361802
+      },
+      "rejectRate": {
+        "mean": 0.10611590626703307,
+        "sd": 0.00720230699107062
+      },
+      "brier": {
+        "mean": null,
+        "sd": null
+      },
+      "ece": {
+        "mean": null,
+        "sd": null
+      },
+      "auc": {
+        "mean": null,
+        "sd": null
+      },
+      "latencyP50Ms": {
+        "mean": 0.12235999999991236,
+        "sd": 0.006577461516398075
+      },
+      "latencyP95Ms": {
+        "mean": 0.1630399999999554,
+        "sd": 0.019366672403867715
+      },
+      "driftBadApprovalRate": {
+        "mean": 0.6968253968253968,
+        "sd": 0.08096599636512433
+      },
+      "driftApproved": {
+        "mean": 7,
+        "sd": 1.8708286933869707
+      }
+    },
+    "static": {
+      "badApprovalRate": {
+        "mean": 0.11780028859739948,
+        "sd": 0.04353295567050183
+      },
+      "badCaught": {
+        "mean": 0.8717387063484138,
+        "sd": 0.06080332677266512
+      },
+      "goodApproved": {
+        "mean": 0.3630343722680812,
+        "sd": 0.06011720803437476
+      },
+      "escalationRate": {
+        "mean": 0.5894864920630423,
+        "sd": 0.05282807868569961
+      },
+      "rejectRate": {
+        "mean": 0.11441303185286975,
+        "sd": 0.009376603110883674
+      },
+      "brier": {
+        "mean": 0.1665200276747195,
+        "sd": 0.01637560272330865
+      },
+      "ece": {
+        "mean": 0.06279229495826959,
+        "sd": 0.015059249167430644
+      },
+      "auc": {
+        "mean": 0.7348093443040689,
+        "sd": 0.04646855806198174
+      },
+      "latencyP50Ms": {
+        "mean": 0.668,
+        "sd": 0.03962322551231789
+      },
+      "latencyP95Ms": {
+        "mean": 0.9199999999999999,
+        "sd": 0.1365650028374766
+      },
+      "driftBadApprovalRate": {
+        "mean": 0.5785714285714286,
+        "sd": 0.4208026020974357
+      },
+      "driftApproved": {
+        "mean": 3,
+        "sd": 2.9154759474226504
+      }
+    },
+    "adaptive": {
+      "badApprovalRate": {
+        "mean": 0.11669622789827394,
+        "sd": 0.027991075444450335
+      },
+      "badCaught": {
+        "mean": 0.872915692932521,
+        "sd": 0.02730212245016914
+      },
+      "goodApproved": {
+        "mean": 0.38536724052807403,
+        "sd": 0.07400865020590432
+      },
+      "escalationRate": {
+        "mean": 0.5735991207535334,
+        "sd": 0.05249666728240986
+      },
+      "rejectRate": {
+        "mean": 0.11447295328920878,
+        "sd": 0.009700635577461592
+      },
+      "brier": {
+        "mean": 0.1661865677397524,
+        "sd": 0.016826302562018305
+      },
+      "ece": {
+        "mean": 0.05961328851399594,
+        "sd": 0.02325574677901975
+      },
+      "auc": {
+        "mean": 0.7428286193130024,
+        "sd": 0.035236841615573486
+      },
+      "latencyP50Ms": {
+        "mean": 0.66,
+        "sd": 0.04183300132670377
+      },
+      "latencyP95Ms": {
+        "mean": 0.946,
+        "sd": 0.15709869509324384
+      },
+      "driftBadApprovalRate": {
+        "mean": 0.6666666666666666,
+        "sd": 0.408248290463863
+      },
+      "driftApproved": {
+        "mean": 2.2,
+        "sd": 1.0954451150103321
+      }
+    }
+  },
+  "perSeed": [
+    {
+      "rules": {
+        "n": 287,
+        "badApprovalRate": 0.19387755102040816,
+        "badCaught": 0.525,
+        "goodApproved": 0.7632850241545893,
+        "escalationRate": 0.20209059233449478,
+        "rejectRate": 0.11498257839721254,
+        "brier": null,
+        "ece": null,
+        "auc": null,
+        "latencyP50Ms": 0.13269999999999982,
+        "latencyP95Ms": 0.1894999999999527,
+        "drift": {
+          "n": 17,
+          "approved": 4,
+          "badApproved": 3,
+          "badApprovalRate": 0.75
+        }
+      },
+      "static": {
+        "n": 287,
+        "badApprovalRate": 0.09375,
+        "badCaught": 0.925,
+        "goodApproved": 0.28019323671497587,
+        "escalationRate": 0.662020905923345,
+        "rejectRate": 0.11498257839721254,
+        "brier": 0.1531243359930314,
+        "ece": 0.06193344947735188,
+        "auc": 0.7771437198067633,
+        "latencyP50Ms": 0.73,
+        "latencyP95Ms": 1.16,
+        "drift": {
+          "n": 17,
+          "approved": 0,
+          "badApproved": 0,
+          "badApprovalRate": null
+        }
+      },
+      "adaptive": {
+        "n": 287,
+        "badApprovalRate": 0.13636363636363635,
+        "badCaught": 0.8875,
+        "goodApproved": 0.2753623188405797,
+        "escalationRate": 0.6515679442508711,
+        "rejectRate": 0.11846689895470383,
+        "brier": 0.15942529149825768,
+        "ece": 0.05394773519163763,
+        "auc": 0.7377113526570048,
+        "latencyP50Ms": 0.73,
+        "latencyP95Ms": 1.2,
+        "drift": {
+          "n": 17,
+          "approved": 1,
+          "badApproved": 1,
+          "badApprovalRate": 1
+        }
+      },
+      "trainMs": 26.1,
+      "trainN": 1413,
+      "testN": 287,
+      "baseBadRate": 0.2611464968152866
+    },
+    {
+      "rules": {
+        "n": 324,
+        "badApprovalRate": 0.22413793103448276,
+        "badCaught": 0.45263157894736844,
+        "goodApproved": 0.7860262008733624,
+        "escalationRate": 0.17901234567901234,
+        "rejectRate": 0.10493827160493827,
+        "brier": null,
+        "ece": null,
+        "auc": null,
+        "latencyP50Ms": 0.12199999999984357,
+        "latencyP95Ms": 0.17290000000002692,
+        "drift": {
+          "n": 20,
+          "approved": 7,
+          "badApproved": 5,
+          "badApprovalRate": 0.7142857142857143
+        }
+      },
+      "static": {
+        "n": 324,
+        "badApprovalRate": 0.054945054945054944,
+        "badCaught": 0.9473684210526315,
+        "goodApproved": 0.37554585152838427,
+        "escalationRate": 0.595679012345679,
+        "rejectRate": 0.12345679012345678,
+        "brier": 0.16256249802469136,
+        "ece": 0.05144012345679012,
+        "auc": 0.7796138818662377,
+        "latencyP50Ms": 0.66,
+        "latencyP95Ms": 0.87,
+        "drift": {
+          "n": 20,
+          "approved": 1,
+          "badApproved": 0,
+          "badApprovalRate": 0
+        }
+      },
+      "adaptive": {
+        "n": 324,
+        "badApprovalRate": 0.0782608695652174,
+        "badCaught": 0.9052631578947369,
+        "goodApproved": 0.462882096069869,
+        "escalationRate": 0.5216049382716049,
+        "rejectRate": 0.12345679012345678,
+        "brier": 0.16612593438271603,
+        "ece": 0.061055555555555564,
+        "auc": 0.7731326131923696,
+        "latencyP50Ms": 0.65,
+        "latencyP95Ms": 0.98,
+        "drift": {
+          "n": 20,
+          "approved": 1,
+          "badApproved": 0,
+          "badApprovalRate": 0
+        }
+      },
+      "trainMs": 30.8,
+      "trainN": 1376,
+      "testN": 324,
+      "baseBadRate": 0.2369186046511628
+    },
+    {
+      "rules": {
+        "n": 293,
+        "badApprovalRate": 0.20707070707070707,
+        "badCaught": 0.4533333333333333,
+        "goodApproved": 0.7201834862385321,
+        "escalationRate": 0.22866894197952217,
+        "rejectRate": 0.09556313993174062,
+        "brier": null,
+        "ece": null,
+        "auc": null,
+        "latencyP50Ms": 0.12349999999969441,
+        "latencyP95Ms": 0.15949999999998,
+        "drift": {
+          "n": 17,
+          "approved": 8,
+          "badApproved": 6,
+          "badApprovalRate": 0.75
+        }
+      },
+      "static": {
+        "n": 293,
+        "badApprovalRate": 0.16470588235294117,
+        "badCaught": 0.8133333333333334,
+        "goodApproved": 0.3256880733944954,
+        "escalationRate": 0.6109215017064846,
+        "rejectRate": 0.09897610921501707,
+        "brier": 0.1625020368259385,
+        "ece": 0.06180989761092149,
+        "auc": 0.713302752293578,
+        "latencyP50Ms": 0.67,
+        "latencyP95Ms": 0.89,
+        "drift": {
+          "n": 17,
+          "approved": 2,
+          "badApproved": 2,
+          "badApprovalRate": 1
+        }
+      },
+      "adaptive": {
+        "n": 293,
+        "badApprovalRate": 0.13636363636363635,
+        "badCaught": 0.84,
+        "goodApproved": 0.3486238532110092,
+        "escalationRate": 0.6006825938566553,
+        "rejectRate": 0.09897610921501707,
+        "brier": 0.15835046139931727,
+        "ece": 0.05170341296928328,
+        "auc": 0.7309785932721713,
+        "latencyP50Ms": 0.66,
+        "latencyP95Ms": 0.88,
+        "drift": {
+          "n": 17,
+          "approved": 3,
+          "badApproved": 2,
+          "badApprovalRate": 0.6666666666666666
+        }
+      },
+      "trainMs": 26.6,
+      "trainN": 1407,
+      "testN": 293,
+      "baseBadRate": 0.22174840085287847
+    },
+    {
+      "rules": {
+        "n": 300,
+        "badApprovalRate": 0.23902439024390243,
+        "badCaught": 0.4731182795698925,
+        "goodApproved": 0.7536231884057971,
+        "escalationRate": 0.20666666666666667,
+        "rejectRate": 0.11,
+        "brier": null,
+        "ece": null,
+        "auc": null,
+        "latencyP50Ms": 0.11799999999993815,
+        "latencyP95Ms": 0.15539999999964493,
+        "drift": {
+          "n": 24,
+          "approved": 9,
+          "badApproved": 5,
+          "badApprovalRate": 0.5555555555555556
+        }
+      },
+      "static": {
+        "n": 300,
+        "badApprovalRate": 0.14285714285714285,
+        "badCaught": 0.8494623655913979,
+        "goodApproved": 0.4057971014492754,
+        "escalationRate": 0.5533333333333333,
+        "rejectRate": 0.12,
+        "brier": 0.19499644959999982,
+        "ece": 0.08795666666666663,
+        "auc": 0.6686665627759597,
+        "latencyP50Ms": 0.66,
+        "latencyP95Ms": 0.86,
+        "drift": {
+          "n": 24,
+          "approved": 5,
+          "badApproved": 3,
+          "badApprovalRate": 0.6
+        }
+      },
+      "adaptive": {
+        "n": 300,
+        "badApprovalRate": 0.13725490196078433,
+        "badCaught": 0.8494623655913979,
+        "goodApproved": 0.4251207729468599,
+        "escalationRate": 0.54,
+        "rejectRate": 0.12,
+        "brier": 0.1949392310999998,
+        "ece": 0.09724700000000003,
+        "auc": 0.6926133707339879,
+        "latencyP50Ms": 0.64,
+        "latencyP95Ms": 0.88,
+        "drift": {
+          "n": 24,
+          "approved": 3,
+          "badApproved": 3,
+          "badApprovalRate": 1
+        }
+      },
+      "trainMs": 24.9,
+      "trainN": 1400,
+      "testN": 300,
+      "baseBadRate": 0.23285714285714285
+    },
+    {
+      "rules": {
+        "n": 314,
+        "badApprovalRate": 0.21333333333333335,
+        "badCaught": 0.43529411764705883,
+        "goodApproved": 0.7729257641921398,
+        "escalationRate": 0.17834394904458598,
+        "rejectRate": 0.10509554140127389,
+        "brier": null,
+        "ece": null,
+        "auc": null,
+        "latencyP50Ms": 0.11560000000008586,
+        "latencyP95Ms": 0.13790000000017244,
+        "drift": {
+          "n": 17,
+          "approved": 7,
+          "badApproved": 5,
+          "badApprovalRate": 0.7142857142857143
+        }
+      },
+      "static": {
+        "n": 314,
+        "badApprovalRate": 0.13274336283185842,
+        "badCaught": 0.8235294117647058,
+        "goodApproved": 0.4279475982532751,
+        "escalationRate": 0.5254777070063694,
+        "rejectRate": 0.11464968152866242,
+        "brier": 0.15941481792993634,
+        "ece": 0.050821337579617834,
+        "auc": 0.7353198047778063,
+        "latencyP50Ms": 0.62,
+        "latencyP95Ms": 0.82,
+        "drift": {
+          "n": 17,
+          "approved": 7,
+          "badApproved": 5,
+          "badApprovalRate": 0.7142857142857143
+        }
+      },
+      "adaptive": {
+        "n": 314,
+        "badApprovalRate": 0.09523809523809523,
+        "badCaught": 0.8823529411764706,
+        "goodApproved": 0.4148471615720524,
+        "escalationRate": 0.554140127388535,
+        "rejectRate": 0.11146496815286625,
+        "brier": 0.15209192031847124,
+        "ece": 0.03411273885350321,
+        "auc": 0.7797071667094786,
+        "latencyP50Ms": 0.62,
+        "latencyP95Ms": 0.79,
+        "drift": {
+          "n": 17,
+          "approved": 3,
+          "badApproved": 2,
+          "badApprovalRate": 0.6666666666666666
+        }
+      },
+      "trainMs": 25.5,
+      "trainN": 1386,
+      "testN": 314,
+      "baseBadRate": 0.2691197691197691
+    }
+  ],
+  "llmSample": {
+    "provider": "opencode.ai",
+    "model": "muse-spark-1.3-contributor",
+    "decisions": 5,
+    "promptTokensPerDecision": 632.2,
+    "completionTokensPerDecision": 3748.4,
+    "llmCallsPerDecision": 1.8,
+    "endToEndP50Ms": 20719.97,
+    "endToEndP95Ms": 25990.22,
+    "rationaleAccepted": 1
+  }
+}
