@@ -6,4 +6,3 @@ node_modules/
 !.env.example
 coverage/
 .playwright-mcp/
-submission/
