@@ -36,6 +36,6 @@ Judging weights: Technical 25, Innovation 20, Problem/Impact 20, UX 15, Scalabil
 
 ## Open items before the deck is final
 
-- Registration ID and Project ID from Tanish.
+- Registration ID and Project ID from the registration portal.
 - Dashboard screenshots after the first successful `pnpm serve`.
 - Peak VRAM reading during the LLM sample.

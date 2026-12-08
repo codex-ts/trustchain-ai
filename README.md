@@ -17,7 +17,7 @@ Built for SNH'26, AI track, challenge 05. **All data is synthetic**: a generated
 
 ## How a decision is made
 
-1. **Read notes.** Site-staff notes become structured signals. A local language model does this when available; keyword rules are the fallback.
+1. **Read notes.** Site-staff notes become structured signals. A language model (hosted or local) does this when available; keyword rules are the fallback.
 2. **Gather evidence.** Each fact (delivery record, price benchmark, budget, vendor track record, note signal) becomes an evidence item with a stance, a strength and a provenance hash of the exact records read.
 3. **Check policies.** A JSON policy pack (`policies/default.json`, P1 to P8) holds hard rules. A failed *block* rule rejects; a failed *escalate* rule sends it to a person. The model cannot override either.
 4. **Score risk.** A hand-written logistic regression gives a bad-outcome probability and per-feature contributions, so every number is explainable.
@@ -45,6 +45,17 @@ Optional local model (free): install Ollama and `ollama pull qwen2.5:3b`. Any Op
 ## Evaluation
 
 `pnpm eval` replays the held-out test period day by day with only what was knowable on each date and compares a rules-only baseline, the frozen model, and the model with outcome feedback. Results, with spread over five seeds, are written to `docs/eval-report.md`.
+
+Mean over five seeds, synthetic data (full table with spread: `docs/eval-report.md`):
+
+| Metric | Rules only | Static model | Adaptive |
+|---|---|---|---|
+| Bad-approval rate | 21.5% | 11.8% | 11.7% |
+| Bad requests not auto-approved | 46.8% | 87.2% | 87.3% |
+| Good requests auto-approved | 75.9% | 36.3% | 38.5% |
+| Escalation rate | 19.9% | 58.9% | 57.4% |
+
+The model roughly halves bad approvals against rules alone, and pays for it by sending far more requests to a person. Outcome feedback did not measurably beat the static model in this test.
 
 ## Honest limits
 
